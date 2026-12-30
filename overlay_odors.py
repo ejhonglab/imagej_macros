@@ -91,13 +91,23 @@ def overlay(imp=None):
         tiff_frames_are = 'trial-averaged-odors'
         trial_data_iter = no_seq_dupes
 
-    else:
-        # TODO instead of this assertion, just do nothing and say why
-        #assert n_frames > len(trial_data_list)
+    # Otherwise, should be a movie, and so at least as long as the last trial needs.
+    # (end_frame is 0-indexed, and included in trial)
+    elif len(trial_data_list) > 0 and n_frames > trial_data_list[-1]['end_frame']:
         tiff_frames_are = 'time'
-        # TODO TODO err (/log to console / popup warning) if n_frames doesn't match up
-        # w/ # timepoints in movie
         # TODO err if any frames are overlapping (/ missing)
+
+    else:
+        # e.g. *_dff_concat.tif made from recordings not all in the JSON. any odor names
+        # drawn would be on the wrong images.
+        imp.setOverlay(None)
+        IJ.error('overlay odors', ('Not showing odor names, because they would be wrong!'
+            '\n \n%s has %d timepoints, but the trial_frames_and_odors.json next to it '
+            'has %d trials (%d odors).\n \nSome recordings may be missing from one of '
+            'them.') % (split(abs_tiff_path)[1], n_frames, len(trial_data_list),
+            len(no_seq_dupes)
+        ))
+        return
 
     for i, trial_data in enumerate(trial_data_iter):
         if tiff_frames_are == 'time':
