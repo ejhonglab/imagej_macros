@@ -1,3 +1,6 @@
+- hotkey to exit all experiment-specific windows (TIFFs / ROI manager), to prepare for
+  opening another fly's data (via 1 or 2 hotkeys) (q? Q?)
+
 - populate ROI name field w/ current diagnostic by default!
 
 - shift+p / other hotkey for plotting all ROIs w/ same name (sorted by z)

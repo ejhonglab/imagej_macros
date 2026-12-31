@@ -19,8 +19,9 @@ git clone https://github.com/ejhonglab/imagej_macros
 
 #### Linux (and maybe Mac?)
 
+(assumes Fiji is installed under `~/Fiji.app`)
 ```
-./imagej_macros/install.sh
+./install.sh
 ```
 
 The above command will make symbolic links to all the `*.py` files in this repo under
